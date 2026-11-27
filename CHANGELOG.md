@@ -2,7 +2,7 @@
 
 ## 1.0.11
 
-- Items a vendor only has a limited amount of show how many are left (for example "3 left", or "Sold out") on the item.
+- Items a vendor only has a limited amount of show how many are left as "(3)" in the top-left corner of the icon (red when sold out).
 
 ## 1.0.10
 

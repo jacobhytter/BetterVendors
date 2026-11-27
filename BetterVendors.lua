@@ -263,23 +263,17 @@ local function UpdateCell(cell, e)
 	end
 	cell.count:SetText((e.quantity and e.quantity > 1) and e.quantity or "")
 
-	-- Limited stock (numAvailable >= 0; -1 means unlimited) is shown on the
-	-- name row, and the name shrinks to leave room for it.
+	-- Limited stock (numAvailable >= 0; -1 means unlimited) is shown as (N) in
+	-- the icon's top-left corner.
 	local limited = e.avail ~= nil and e.avail >= 0
 	cell.stock:SetShown(limited)
-	cell.name:ClearAllPoints()
-	cell.name:SetPoint("TOPLEFT", cell.icon, "TOPRIGHT", 8, -2)
 	if limited then
+		cell.stock:SetText("(" .. e.avail .. ")")
 		if e.avail == 0 then
-			cell.stock:SetText("Sold out")
 			cell.stock:SetTextColor(1, 0.31, 0.31)
 		else
-			cell.stock:SetText(e.avail .. " left")
-			cell.stock:SetTextColor(1, 0.62, 0.15)
+			cell.stock:SetTextColor(1, 0.82, 0.16)
 		end
-		cell.name:SetPoint("RIGHT", cell.stock, "LEFT", -4, 0)
-	else
-		cell.name:SetPoint("RIGHT", cell, "RIGHT", -6, 0)
 	end
 	cell:Show()
 end
@@ -471,9 +465,11 @@ local function CreateCell(parent, i)
 	b.name:SetJustifyH("LEFT")
 	b.name:SetWordWrap(false)
 
-	b.stock = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-	b.stock:SetPoint("TOPRIGHT", b, "TOPRIGHT", -6, -6)
-	b.stock:SetJustifyH("RIGHT")
+	b.stock = b:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
+	b.stock:SetPoint("TOPLEFT", b.icon, "TOPLEFT", 2, -2)
+	b.stock:SetJustifyH("LEFT")
+	b.stock:SetShadowColor(0, 0, 0, 1)
+	b.stock:SetShadowOffset(1, -1)
 	b.stock:Hide()
 
 	b.price = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
