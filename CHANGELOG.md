@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.11
+
+- Items a vendor only has a limited amount of show how many are left (for example "3 left", or "Sold out") on the item.
+
 ## 1.0.10
 
 - Shift+left-click on an item links it in the chat box you have open.

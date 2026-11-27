@@ -262,6 +262,25 @@ local function UpdateCell(cell, e)
 		cell.price:SetPoint("BOTTOMRIGHT", cell, "BOTTOMRIGHT", -6, 6)
 	end
 	cell.count:SetText((e.quantity and e.quantity > 1) and e.quantity or "")
+
+	-- Limited stock (numAvailable >= 0; -1 means unlimited) is shown on the
+	-- name row, and the name shrinks to leave room for it.
+	local limited = e.avail ~= nil and e.avail >= 0
+	cell.stock:SetShown(limited)
+	cell.name:ClearAllPoints()
+	cell.name:SetPoint("TOPLEFT", cell.icon, "TOPRIGHT", 8, -2)
+	if limited then
+		if e.avail == 0 then
+			cell.stock:SetText("Sold out")
+			cell.stock:SetTextColor(1, 0.31, 0.31)
+		else
+			cell.stock:SetText(e.avail .. " left")
+			cell.stock:SetTextColor(1, 0.62, 0.15)
+		end
+		cell.name:SetPoint("RIGHT", cell.stock, "LEFT", -4, 0)
+	else
+		cell.name:SetPoint("RIGHT", cell, "RIGHT", -6, 0)
+	end
 	cell:Show()
 end
 
@@ -451,6 +470,11 @@ local function CreateCell(parent, i)
 	b.name:SetPoint("RIGHT", b, "RIGHT", -6, 0)
 	b.name:SetJustifyH("LEFT")
 	b.name:SetWordWrap(false)
+
+	b.stock = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+	b.stock:SetPoint("TOPRIGHT", b, "TOPRIGHT", -6, -6)
+	b.stock:SetJustifyH("RIGHT")
+	b.stock:Hide()
 
 	b.price = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 	b.price:SetPoint("BOTTOMLEFT", b.icon, "BOTTOMRIGHT", 8, 0)
